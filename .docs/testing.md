@@ -1,7 +1,7 @@
 # Testing
 
 Two suites with separate configs and separate lifecycles. This file is **descriptive** — the
-rules you must follow when adding a test live in [CLAUDE.md](../CLAUDE.md).
+rules you must follow when adding a test live in [AGENTS.md](../AGENTS.md).
 
 ## Unit tests
 

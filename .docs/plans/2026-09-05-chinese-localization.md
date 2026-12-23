@@ -14,12 +14,12 @@
 
 以下约束适用于**每一个** Task，不再逐条重复：
 
-1. **代码注释一律中文**（本计划推翻了项目 CLAUDE.md 原有的英文注释约定，Task 10 会同步更新该文件）。
+1. **代码注释一律中文**（本计划推翻了项目 AGENTS.md 原有的英文注释约定，Task 10 会同步更新该文件）。
 2. **commit message 一律英文**，遵循 Conventional Commits。这是本轮明确的非目标，不要顺手改成中文。
 3. **` WARN ` / ` INFO ` / ` ERROR ` 色块标签保持英文**，不要动 `src/utils/index.ts` 里这三个字符串。
 4. **`tests/e2e/helpers/constants.ts` 绝不 import `src/`**。改的是字面量的**值**，不是数据来源。这条是 HB-31 审计立下的红线——一旦改成 import，文案写错时 E2E 照样全绿。
 5. **注释翻译必须保真**。`src/` 里大量注释是「为什么这么写」的踩坑记录（husky 9 会无条件覆盖 pre-commit、mri 会静默吞未知 flag、`hasDependency` 为何双重检查……）。逐条翻译，不删减、不概括。翻译后信息量少于原文的视为改坏。
-6. **提交用 `/commit` skill**，不要手写 `git add` + `git commit`（项目规则，已踩过两次坑）。
+6. **提交用 `$commit` skill**，不要手写 `git add` + `git commit`（项目规则，已踩过两次坑）。
 7. **红→绿检查点（本计划的核心方法）**：每个文案任务都先改测试断言为中文、跑测试、**必须亲眼看到它变红**，再改源码让它变绿。
    **若改完断言测试仍然是绿的 —— 停下**。那说明这条断言根本没在验证这条文案（HB-31 式的假通过），先把断言收窄到能红，再继续。这种发现要记录在最终汇报里。
 8. 单测：`pnpm test`（或单文件 `pnpm vitest run tests/xxx.test.ts`）。E2E：`pnpm test:e2e`（约 20s，会真实构建 `dist/`；迭代时可用 `E2E_SKIP_BUILD=1` 复用现有 dist）。
@@ -163,7 +163,7 @@ pnpm typecheck
 
 - [ ] **Step 7: 提交**
 
-调用 `/commit` skill，建议 message：
+调用 `$commit` skill，建议 message：
 
 ```
 refactor: centralise user-facing copy into a messages module
@@ -316,7 +316,7 @@ pnpm vitest run tests/main.test.ts && pnpm test:e2e
 
 - [ ] **Step 7: 提交**
 
-`/commit` skill，建议 message：
+`$commit` skill，建议 message：
 
 ```
 refactor: translate CLI flow messages to Chinese
@@ -436,7 +436,7 @@ pnpm build && node bin/index.js --help && node bin/index.js commitlint-init --he
 
 - [ ] **Step 7: 提交**
 
-`/commit` skill，建议 message：
+`$commit` skill，建议 message：
 
 ```
 refactor!: drop bilingual help text in favour of Chinese only
@@ -639,7 +639,7 @@ pnpm vitest run tests/commitlint-init.test.ts tests/commitlint-init-plan.test.ts
 
 - [ ] **Step 7: 提交**
 
-`/commit` skill，建议 message：
+`$commit` skill，建议 message：
 
 ```
 refactor: translate commitlint-init output to Chinese
@@ -730,7 +730,7 @@ pnpm vitest run tests/prompt.test.ts && pnpm test:e2e
 
 - [ ] **Step 6: 提交**
 
-`/commit` skill，建议 message：
+`$commit` skill，建议 message：
 
 ```
 refactor: make the linter prompt Chinese-only
@@ -881,7 +881,7 @@ pnpm test && pnpm test:e2e
 
 - [ ] **Step 8: 提交**
 
-`/commit` skill，建议 message：
+`$commit` skill，建议 message：
 
 ```
 refactor: emit Chinese-only templates into consumer projects
@@ -938,7 +938,7 @@ pnpm typecheck && pnpm lint && pnpm test
 
 - [ ] **Step 5: 提交**
 
-`/commit` skill，建议 message：
+`$commit` skill，建议 message：
 
 ```
 docs: translate shared-layer comments to Chinese
@@ -988,7 +988,7 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm test:e2e
 
 - [ ] **Step 4: 提交**
 
-`/commit` skill，建议 message：
+`$commit` skill，建议 message：
 
 ```
 docs: translate commitlint-init comments to Chinese
@@ -1029,7 +1029,7 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm test:e2e
 
 - [ ] **Step 4: 提交**
 
-`/commit` skill，建议 message：
+`$commit` skill，建议 message：
 
 ```
 docs: translate test comments to Chinese
@@ -1042,7 +1042,7 @@ docs: translate test comments to Chinese
 前九个任务只能证明「测试和实现一致」，证明不了「输出对人类读起来是对的」。这个任务补上这一环。
 
 **Files:**
-- Modify: `CLAUDE.md`（语言约定）、`ROADMAP.md`（HB-33 标 ✅ + 时间轴）
+- Modify: `AGENTS.md`（语言约定）、`ROADMAP.md`（HB-33 标 ✅ + 时间轴）
 
 - [ ] **Step 1: 全量门禁**
 
@@ -1087,7 +1087,7 @@ node --input-type=module -e "import('$TMP/commitlint.config.js').then(m => conso
 
 预期输出 `czgit 模板 import 成功，type 数量： 11`。
 
-- [ ] **Step 3: 更新项目 `CLAUDE.md` 的语言约定**
+- [ ] **Step 3: 更新项目 `AGENTS.md` 的语言约定**
 
 找到 `## Conventions` 一节，把现有的英文注释约定替换为：
 
@@ -1121,13 +1121,13 @@ commit message 保持英文是刻意的：`changelogithub` 生成的 GitHub Rele
 
 - [ ] **Step 5: 提交**
 
-`/commit` skill，建议 message：
+`$commit` skill，建议 message：
 
 ```
 docs: record the Chinese-localization convention
 ```
 
-> 注意 `CLAUDE.md` 和 `ROADMAP.md` 都在 `.gitignore` 里（「个人维护，不进版本库」），**不会被提交也不该 `git add -f`**。这一步实际提交的只有可能的收尾修补；若工作区干净，跳过提交即可。
+> 注意 `AGENTS.md` 和 `ROADMAP.md` 都在 `.gitignore` 里（「个人维护，不进版本库」），**不会被提交也不该 `git add -f`**。这一步实际提交的只有可能的收尾修补；若工作区干净，跳过提交即可。
 
 ---
 
@@ -1145,7 +1145,7 @@ docs: record the Chinese-localization convention
 | src/bin 注释中文化 | 7, 8 |
 | tests 注释中文化 | 9 |
 | 测试同步且保持 HB-31 断言标准 | 每个任务的 Step 1-2（红→绿检查点）+ Global Constraint 4、7 |
-| CLAUDE.md 与 ROADMAP 同步 | 10 |
+| AGENTS.md 与 ROADMAP 同步 | 10 |
 | 真实运行验证 | 10 Step 2 |
 
 **类型一致性** —— `MSG` / `MSG_FOR` 的键名在 Task 1/2/4/5 之间无重名、无冲突；Task 2 引入的 `main.ts` re-export 是 Task 中唯一的跨文件接口，`bin/index.js` 的消费点在同一 Task 内。

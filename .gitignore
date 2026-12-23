@@ -91,7 +91,7 @@ __snapshots__/
 *.tgz
 
 # --- 个人维护，不进版本库 (Personal, not version-controlled) ---
-CLAUDE.md
+AGENTS.md
 
 # --- 本地隔离工作区 (Local isolated worktrees) ---
 .worktrees/

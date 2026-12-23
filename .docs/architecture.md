@@ -1,7 +1,7 @@
 # Architecture
 
 How the pieces fit together. This file is **descriptive** — the rules you must not break
-live in [CLAUDE.md](../CLAUDE.md) and are deliberately not duplicated here.
+live in [AGENTS.md](../AGENTS.md) and are deliberately not duplicated here.
 
 ## What this is
 
@@ -115,4 +115,4 @@ layer** and a **side-effecting layer**.
 
 Re-running against an already-configured project never clobbers it, but the two halves behave
 differently: **config files are skipped**, **hooks are appended to**. The rules that keep both
-halves correct are in [CLAUDE.md](../CLAUDE.md).
+halves correct are in [AGENTS.md](../AGENTS.md).

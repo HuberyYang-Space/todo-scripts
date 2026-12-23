@@ -7,7 +7,7 @@
  * 而那次改动恰恰是用户可见变化最大的一次。
  *
  * 分类标题保持英文。release notes 的条目就是 commit message 本身，而
- * commit message 按约定是英文（见 CLAUDE.md 的 Conventions 一节），标题
+ * commit message 按约定是英文（见 AGENTS.md 的 Conventions 一节），标题
  * 若换成中文，整份说明会中英夹杂；而且 v1.4.0 之前的 release 都是按上游
  * 默认标题生成的，改标题等于让同一个仓库的历史说明前后长得不一样。
  * feat / fix / perf 三条与 changelogithub 15 的默认值逐字一致（含 emoji，

@@ -2,7 +2,7 @@
 
 这是 todo-scripts 的**唯一排期依据和时间轴**。要做什么、做到哪了、做过什么，都看这里。
 
-> 本文档纳入版本管理。约束性规则见 [CLAUDE.md](../CLAUDE.md)（该文件本身是本地文件，不进版本库）。维护规则见本文末尾。
+> 本文档纳入版本管理。约束性规则见 [AGENTS.md](../AGENTS.md)（该文件本身是本地文件，不进版本库）。维护规则见本文末尾。
 
 **状态图例**：⬜ 待办　🚧 进行中　✅ 已完成　⏸️ 已搁置　❓ 待决策　❌ 已放弃
 
@@ -108,7 +108,7 @@
 
 ## 🧊 候选池与待决策
 
-没排进版本的想法都堆在这里。**版本归属和优先级由 Hubery 决定，Claude 只负责往这里追加。**
+没排进版本的想法都堆在这里。**版本归属和优先级由 Hubery 决定，Codex 只负责往这里追加。**
 
 | 状态 | ID | 条目 | 卡在哪 |
 |:--:|:--|:--|:--|
@@ -116,11 +116,11 @@
 | ❓ | HB-28 | **`vscode-init`** | 范围很窄：`pnpm dlx @antfu/eslint-config@latest` 官方 CLI 已经会写 `.vscode/settings.json`，唯一空白是不写 `extensions.json`。**更适合并入 doctor 当一条可自动修复项**，而不是单独一个指令 |
 | ❓ | HB-29 | **`ci-init`** | 质量门禁 workflow，与 HB-25 的模板重叠度高。可能应该合进 release-init 而不是独立成命令 |
 | ❌ | HB-30 | **npm OIDC 发布迁移** | **2026-09-07 放弃**：Hubery 决定发版流程保持现状（本地 `pnpm release` → `bumpp` 推 tag → workflow 生成 Release，`npm publish` 留在本地跑）。代价是 npm 上的包继续没有 provenance 证明，这是**已知且接受**的取舍，不再当作待办。前期查证仍留档备查：5 个前置条件已全部确认（见项目 memory），其中 `repository.url` 修正已随 v1.2.0 完成；剩余 4 项——CI 用 `npm publish` 而非 `pnpm publish`、显式 `pnpm build`、`id-token: write`、publish 幂等保护，外加 npmjs.com 手动登记 trusted publisher。哪天想重开，从这行接着做即可 |
-| ✅ | HB-31 | **审计测试断言宽度** | 2026-09-04 完成。150 处字符串断言过了一遍，修 9 组。最严重的一条比预估更糟：幂等用例的 `toContain('already exists')` 连「钩子未被重复追加」都没覆盖到——重跑时钩子走的是 `unchanged` 分支，打印的是 `already runs our command`，压根不含那个词。E2E 消息表补出 `MESSAGE_FOR` 构造器与 `PKG_FIELD`；约定已写进 CLAUDE.md |
+| ✅ | HB-31 | **审计测试断言宽度** | 2026-09-04 完成。150 处字符串断言过了一遍，修 9 组。最严重的一条比预估更糟：幂等用例的 `toContain('already exists')` 连「钩子未被重复追加」都没覆盖到——重跑时钩子走的是 `unchanged` 分支，打印的是 `already runs our command`，压根不含那个词。E2E 消息表补出 `MESSAGE_FOR` 构造器与 `PKG_FIELD`；约定已写进 AGENTS.md |
 | ⬜ | HB-34 | **gitee 等中文社区推广** | HB-33 的下一步，本轮刻意不做。涉及：gitee 镜像仓库与同步 CI、README 徽章与双托管说明、czgit 模板补 gitee 风格 `issuePrefixes`（与 HB-16 重叠）、发哪些社区。仓库托管决策是 Hubery 的事，不是代码改动 |
 | ✅ | HB-36 | **路径别名 `@` → `~`，附语法统一核查** | Hubery 指派。别名 3 处配置 + 63 处 import，涉及 18 个文件。同批核查的另两项已确认**零改动**：ES5 遗留为 0；Promise 链式只有 `bin/index.js` 一处可改，`pty.ts` 的两处 Promise 构造器是事件桥接与 sleep，没有 async/await 等价写法。已随 **v1.4.2** 发布 |
 | ✅ | HB-37 | **`bumpp --no-verify`** | 发版时 `bumpp` 的 commit 会触发 husky pre-commit，把 `build:prod` 十几秒前刚跑完的 typecheck + lint + test 再跑一遍（lint-staged 的 glob 是 `'*'`，`package.json` 必然匹配）。中间只多了一个版本号字段，不可能由绿转红。bumpp 的 `--verify` 默认 `true`，类型定义原文：`bypass git commit hooks (git commit --no-verify)`。省 11.6s，零风险 |
-| ✅ | HB-38 | **pre-commit 瘦身 + CI 兜底** | 每次 commit 跑全量 typecheck + lint + test（实测 11.6s）。antfu/eslint-config、unocss、vueuse 三家的 pre-commit **一律只跑 `eslint --fix`**，类型检查与测试交给 CI。改 `lint-staged.config.mjs` 为 `'*': 'eslint --fix'`，**必须同时**给 `ci.yml` 加 push 触发——否则 `dev` 上的提交在开 PR 前没有任何兜底。连带删除 CLAUDE.md 里「零参函数」那条禁令（前提没了）|
+| ✅ | HB-38 | **pre-commit 瘦身 + CI 兜底** | 每次 commit 跑全量 typecheck + lint + test（实测 11.6s）。antfu/eslint-config、unocss、vueuse 三家的 pre-commit **一律只跑 `eslint --fix`**，类型检查与测试交给 CI。改 `lint-staged.config.mjs` 为 `'*': 'eslint --fix'`，**必须同时**给 `ci.yml` 加 push 触发——否则 `dev` 上的提交在开 PR 前没有任何兜底。连带删除 AGENTS.md 里「零参函数」那条禁令（前提没了）|
 | ❌ | HB-39 | **`bumpp --pr` 发版走 PR** | **2026-09-20 评估后不做。** vueuse 用它让发版提交也过 CI，看似能解决 v1.4.2 直推 main 绕过 PR 规则的问题，但 bumpp 源码里写明：`the tag option is ignored when pr is enabled; the tag is created by CI after the release pull request is merged`。本仓库的 `release.yml` 正是被 tag 触发的，没有「合并后打 tag」的 workflow；且 `release` 脚本里 `npm publish` 紧跟 `bumpp` 执行，PR 未合并就会把版本发到 npm。vueuse 能用是因为它的 publish 在 CI（`publish:ci`）——**要用 `--pr` 必须先重开 [HB-30]**。下次再看到社区在用 `--pr`，先回来读这条 |
 | ❓ | HB-32 | **其余脚手架候选** | `renovate-init` / `tsconfig-init` / `vitest-init` / `pkg-check`（publint + attw 封装）。`pkg-check` 价值最低——那两个工具直接跑就行，包一层没意义 |
 
@@ -148,7 +148,7 @@
 | 2026-09-05 | 修好 release notes 生成 | 发版前实测发现 `changelogithub` 默认只收 feat/fix/perf，本次 10 个 refactor/docs 提交产出的正文是 `*No significant changes*` —— 而这是用户可见变化最大的一次。新增 `changelogithub.config.ts` 把 refactor/docs 纳入分组，dry run 验证从 0 条变 10 条。**这个坑此前一直存在**：HB-01 ~ HB-11 有一半是 refactor，v1.3.0 的 release notes 同样漏记了它们 |
 | 2026-09-05 | HB-33 开 PR | dev 推送后开 [PR #3](https://github.com/HuberyYang-Space/todo-scripts/pull/3) 到 main，**首次没有 bypass「必须走 PR」保护规则**（前两次的「待定说法」到此了结）。注意 PR 页面没有任何 CI 检查——本仓库只有 `release.yml` 一个 workflow，只在推 `v*` tag 时触发，质量门禁实际来自本地 pre-commit。若希望 PR 也有门禁，需要新开一个 workflow，可作为候选池条目 |
 | 2026-09-04 | HB-31 提交并合并 | `c4a2c43` 提交后 `dev`/`main` 双双推到 `c4a2c43`，四个引用齐平。评估过发版：**不发**——`files` 只含 `bin`/`dist`，测试改动不进包，用户拿到的字节与 1.3.0 相同；且 changelogithub 只收 feat/fix，`test:` 提交产不出任何 release notes 条目。攒到 v1.4.0 第一个功能条目一起发。⚠️ 推 main 再次 bypass 了「必须走 PR」规则，连续第二次，待定说法 |
-| 2026-09-07 | release notes 标题改回英文 | v1.4.0 的正文出现「💅 重构」「📖 文档」两个中文小标题，而条目全是英文 commit message，一份说明中英夹杂，且与 v1.4.0 之前按上游默认生成的 release 长得不一样。`changelogithub.config.ts` 的五个标题改回英文（feat/fix/perf 与 changelogithub 15 默认值逐字一致，注意 perf 是 🏎 不是 🔥；refactor/docs 沿用 changelogen 的 `💅 Refactors` / `📖 Documentation`），并用 `--dry --from v1.3.0 --to v1.4.0` 实测确认生成结果与线上正文「只差这两个标题」，随后 `gh release edit` 回填 v1.4.0。策略同步写进 CLAUDE.md：**凡是由 git 历史生成的东西一律英文**（commit message、release 标题、release 正文），中文只覆盖「用户从工具读到的」和「维护者在源码里读到的」 |
+| 2026-09-07 | release notes 标题改回英文 | v1.4.0 的正文出现「💅 重构」「📖 文档」两个中文小标题，而条目全是英文 commit message，一份说明中英夹杂，且与 v1.4.0 之前按上游默认生成的 release 长得不一样。`changelogithub.config.ts` 的五个标题改回英文（feat/fix/perf 与 changelogithub 15 默认值逐字一致，注意 perf 是 🏎 不是 🔥；refactor/docs 沿用 changelogen 的 `💅 Refactors` / `📖 Documentation`），并用 `--dry --from v1.3.0 --to v1.4.0` 实测确认生成结果与线上正文「只差这两个标题」，随后 `gh release edit` 回填 v1.4.0。策略同步写进 AGENTS.md：**凡是由 git 历史生成的东西一律英文**（commit message、release 标题、release 正文），中文只覆盖「用户从工具读到的」和「维护者在源码里读到的」 |
 | 2026-09-07 | 重新排期：下一版只还账 | Hubery 定调「发版流程不调整、下一版不开新功能」。据此重排：**v1.5.0 = HB-17 ~ HB-21 + HB-35**（纯内部地基与工程欠账，验收标准是现有 231 单测 / 57 E2E 一条不改照样全绿）；HB-12 ~ HB-16 五条「加能力」的整体后移到**新建的 v1.6.0**（顺带吃到 HB-20 模板外置、HB-21 类型拆分的红利）；HB-35 由候选池 ❓ 提为 v1.5.0 ⬜（它是 PR 触发的 CI，`release.yml` 一行不改，不属于发版流程）；**HB-30（npm OIDC 迁移）标 ❌ 放弃**，HB-26 同步删掉「把本仓库迁过去 dogfood」那半。放弃 HB-30 的代价是 npm 包继续没有 provenance 证明，已知并接受 |
 | 2026-09-07 | v1.5.0 六条全部完成 | HB-17 / HB-19 / HB-18 / HB-20 / HB-21 / HB-35 按计划顺序做完，7 个提交（含 spec 与 plan）。**单测 231 → 241、E2E 57 全绿，`expect` 断言零改动**——只动了 import 路径、`vi.mock` 目标和 execa mock 的返回形状。三处变异实证：① 让 execCommand 无条件给 execa 传第三个参数 → 19 条断言红；② 把卸载文案改成英文 → 中文文案断言红；③ 在 init 里读一个不存在的 flag → tsc 报错（证明类型真收窄了，没退化成 any）。**过程中撞到一条真信号**：`package-manager.test.ts` 里「卸载文案应该是中文」只记录 `yoctoSpinner({ text })` 的构造参数，spinner 封装后同一句文案改走 `start(text)`，断言就红了——用户看到的输出一模一样。按计划的约束没有改断言，改的是 mock 让它同时记录两条路径。另做真实运行核对（全新项目 + 幂等重跑两条路径，INFO/WARN/spinner 输出与重构前一致）|
 | 2026-09-07 | PR #4 合并 | v1.5.0 六条随 [PR #4](https://github.com/HuberyYang-Space/todo-scripts/pull/4) 合入 main（merge commit `a7031bc`，不用 squash/rebase：重写 SHA 会让 tag 落在 main 历史之外）。**新的 `ci.yml` 第一次真实运行就在这个 PR 上，四条门禁全绿**（含 CI 环境跑 E2E），PR 页面从此不再是零检查。`dev` / `origin/dev` 停在 `343ba5e`，`main` / `origin/main` 在 `a7031bc`，两边树内容一致，待发版 |
@@ -161,9 +161,9 @@
 
 ## 🔧 维护规则
 
-**这一节主要给 Claude 读。每次新会话开工前，先读「当前状态」和「迭代总表」。**
+**这一节主要给 Codex 读。每次新会话开工前，先读「当前状态」和「迭代总表」。**
 
-1. **挑活**：Hubery 从表里挑条目（可以直接报 ID，如「做 HB-12」）。Claude 不自作主张选条目。
+1. **挑活**：Hubery 从表里挑条目（可以直接报 ID，如「做 HB-12」）。Codex 不自作主张选条目。
 2. **开工**：立即把该条目状态改为 🚧，并在「当前状态 · 进行中」填上 ID 和条目名。
 3. **完成**：条目做完**且通过验证**（`pnpm typecheck` / `lint` / `test` / `test:e2e` 全绿，必要时附真实运行输出）后，状态改 ✅，清空「进行中」，并在时间轴补一行。**没验证过不许标 ✅。**
 4. **发版**：版本发布后在时间轴记一行，并更新「当前状态 · 已发布」。

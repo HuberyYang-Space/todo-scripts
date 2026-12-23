@@ -1,7 +1,7 @@
 # Release & CI
 
 How a version reaches npm and GitHub. This file is **descriptive** — the rules you must not
-break live in [CLAUDE.md](../CLAUDE.md).
+break live in [AGENTS.md](../AGENTS.md).
 
 ## The release path
 

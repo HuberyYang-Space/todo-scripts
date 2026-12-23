@@ -13,7 +13,7 @@
 - **`CONFIG_COMMITLINT_CZGIT` 模板双语**：这份内容会写进用户仓库，用户每次 `git cz` 都要在双语选单里挑
 - **源码注释 277 行几乎全英文**（仅 `bin/index.js` 3 行是中文）
 
-项目 CLAUDE.md 现有约定写的是「Code comments: English. Commit messages: English. ... this project is public and promoted across platforms」。本次**主动推翻其中的注释部分**，commit message 部分保留。这是一个**可逆的阶段性决定**：先中文化方便自己迭代，等工具成熟后再整体转回英文面向国际受众。因此本设计的一个硬要求是——**转回英文的成本必须集中在一个文件里**，而不是再来一次全仓扫荡。
+项目 AGENTS.md 现有约定写的是「Code comments: English. Commit messages: English. ... this project is public and promoted across platforms」。本次**主动推翻其中的注释部分**，commit message 部分保留。这是一个**可逆的阶段性决定**：先中文化方便自己迭代，等工具成熟后再整体转回英文面向国际受众。因此本设计的一个硬要求是——**转回英文的成本必须集中在一个文件里**，而不是再来一次全仓扫荡。
 
 顺带还掉一笔小债：现有 spinner 文案 `git init down!` / `install succeed!` / `lint down!` 是中式英语，中文化过程中一并重写。
 
@@ -28,7 +28,7 @@
 5. `renderLintStagedConfig` 的 `none` 分支注释（写进用户仓库）改中文
 6. `src/` + `bin/` 的 277 行注释、`tests/` 的 373 行注释全部中文化
 7. 测试同步改中文，**且保持 HB-31 立下的断言收窄标准**
-8. 同步更新项目 CLAUDE.md 的语言约定与 ROADMAP
+8. 同步更新项目 AGENTS.md 的语言约定与 ROADMAP
 
 **非目标（本轮明确不做）：**
 
@@ -202,7 +202,7 @@ export const MSG_FOR = { ... } as const
 
 ## 收尾同步
 
-- **项目 CLAUDE.md**：「Conventions」一节改为「代码注释：中文；commit message：英文（保持不变）」，并写明这是阶段性决定及其原因，避免下个会话按旧约定写回英文
+- **项目 AGENTS.md**：「Conventions」一节改为「代码注释：中文；commit message：英文（保持不变）」，并写明这是阶段性决定及其原因，避免下个会话按旧约定写回英文
 - **ROADMAP.md**：新增 HB-33 到 v1.4.0 首条并标 🚧 → 完成后标 ✅、时间轴补一行；gitee 推广作为 HB-34 追加进候选池
 
 ## 实现前需核实
